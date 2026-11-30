@@ -7,6 +7,668 @@
   <meta name="description" content="Application CPRO CONGO par CPRO SERVICES CONGO : caisse, stocks, dettes clients, rapports, impression thermique et directe sur ordinateur, et mode hors ligne." />
   <style>
     :root {
+      --green-deep: #0f3d22;
+      --green-dark: #14532d;
+      --green-main: #15803d;
+      --green-accent: #16a34a;
+      --green-soft: #f0fdf4;
+      --green-border: #bbf7d0;
+      --slate-dark: #0f172a;
+      --slate-mid: #1e293b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 35px -10px rgba(20, 83, 45, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .logo-frame {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 5px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .logo-frame img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-titles .name {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      color: var(--green-dark);
+      line-height: 1.15;
+    }
+
+    .brand-titles .sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--green-dark);
+      background-color: var(--green-soft);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-row {
+      flex-direction: row;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green-main), var(--green-dark));
+      color: #ffffff;
+      border: 1px solid var(--green-dark);
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-deep));
+      box-shadow: 0 6px 16px rgba(20, 83, 45, 0.28);
+    }
+
+    .btn-desktop {
+      background: linear-gradient(135deg, var(--slate-mid), var(--slate-dark));
+      color: #ffffff;
+      border: 1px solid var(--slate-dark);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+    }
+
+    .btn-desktop:hover {
+      background: var(--slate-dark);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      color: var(--green-dark);
+      border: 1.5px solid var(--green-main);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--green-soft);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 52px 0 36px;
+      background: radial-gradient(circle at top right, #dcfce7 0%, rgba(248, 250, 252, 0) 48%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-block;
+      background-color: var(--green-soft);
+      color: var(--green-dark);
+      border: 1px solid var(--green-border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: 0.01em;
+    }
+
+    h1 {
+      font-size: 2.55rem;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+
+    .hero-lead {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 28px;
+      max-width: 580px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-download {
+      min-width: 245px;
+      padding: 15px 22px;
+      gap: 3px;
+    }
+
+    .btn-sub {
+      font-size: 0.8rem;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    .windows-notice {
+      margin-top: 20px;
+      padding: 13px 16px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--green-main);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .windows-notice strong {
+      color: var(--text);
+    }
+
+    /* App UI Preview Mockup (CSS only, clean & authentic) */
+    .app-preview {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .preview-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--green-dark);
+    }
+
+    .preview-status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .preview-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .preview-row .item-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .preview-row .item-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .preview-row .item-price {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .preview-total {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: var(--slate-dark);
+      color: #ffffff;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .preview-total span {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    .preview-total strong {
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .preview-footer {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 44px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 30px;
+    }
+
+    .section-header .eyebrow {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--green-main);
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Feature Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .card-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      color: var(--text);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .card-badge {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    /* Sectors */
+    .sector-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sector-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .sector-tag {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .sector-tag:hover {
+      background: var(--green-soft);
+      border-color: var(--green-main);
+      color: var(--green-dark);
+    }
+
+    /* Pricing */
+    .pricing-box {
+      background: linear-gradient(135deg, var(--slate-dark) 0%, var(--green-deep) 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 36px 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .pricing-box .pill {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .pricing-box h2 {
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .pricing-box p {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.96rem;
+    }
+
+    .price-card-inner {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .price-highlight {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #86efac;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    /* Install Cards */
+    .install-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .install-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .install-card h3 {
+      font-size: 1.12rem;
+      color: var(--green-dark);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .install-card ol {
+      padding-left: 20px;
+    }
+
+    .install-card li {
+      margin-bottom: 10px;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    /* Support */
+    .support-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--green-main);
+      border-radius: 20px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .support-box h2 {
+      font-size: 1.6rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .phone-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .btn-lg {
+      padding: 15px 26px;
+      font-size: 1.02rem;
+    }
+
+    .meta-note {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 48px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.7rem;
+      }
+      .btn-download {
+        width: 100%;
+      }
+      .pricing-box {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a class="brand-box" href="#">
+        <div class="logo-frame">
+          <img src="./logo.jpg" alt="Logo CPRO SERVICES CONGO" />
+        </div>
+        <div class="brand-titles">
+          <div class="name">CPRO CONGO</div>
+          <div class="sub">Édité par CPRO SERVICES CONGO</div>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-link" href="#fonctionnalites">Fonctionnalités</a>
+        <a class="nav-link" href="#references">Références</a>
+        <a class="nav-link" href="#tarif">Tarif</a>
+        <a class="btn btn-row btn-primary" href="#telecharger-apk">Android (.apk)</a>
+        <a class="btn btn-row btn-desktop" href="#telecharger-exe">Ordinateur (.exe)</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">14 jours d'essai gratuit — Fonctionne hors ligne</div>
+          <h1>La solution de gestion commerciale et de caisse conçue pour votre terrain</h1>
+          <p class="hero-lead">
+            Pilotez vos ventes, vos stocks, vos dettes clients, vos clôtures de caisse et votre équipe sur Android et sur ordinateur. CPRO CONGO s'adapte à votre métier, imprime directement sur votre matériel et continue de fonctionner même sans connexion Internet.
+          </p>
+          <div class="hero-cta">
+            <a id="telecharger-apk" class="btn btn-primary btn-download" href="https://github.com/cprocongo/cpro-app/releases/download/v1.0.0/cpro-congo-v1.0.0.apk" download>
+              <span>Télécharger pour Android (.apk)</span>
+              <span class="btn-sub">Smartphones, tablettes et terminaux POS</span>
+            </a>
+
+            <a id="telecharger-exe" class="btn btn-desktop btn-download" href="<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CPRO CONGO — Solution de Gestion Commerciale et de Caisse</title>
+  <meta name="description" content="Application CPRO CONGO par CPRO SERVICES CONGO : caisse, stocks, dettes clients, rapports, impression thermique et directe sur ordinateur, et mode hors ligne." />
+  <style>
+    :root {
       --green-dark: #14532d;
       --green-main: #15803d;
       --green-soft: #f0fdf4;
