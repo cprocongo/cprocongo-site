@@ -229,6 +229,9 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .card h3 {
       font-size: 1.08rem;
@@ -238,6 +241,15 @@
     .card p {
       color: var(--muted);
       font-size: 0.94rem;
+    }
+    .card-badge {
+      display: inline-block;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--green-dark);
     }
     .sector-list {
       display: flex;
@@ -343,6 +355,7 @@
       </div>
       <div class="nav-actions">
         <a class="btn btn-row btn-outline" href="#fonctionnalites">Fonctionnalités</a>
+        <a class="btn btn-row btn-outline" href="#references">Références</a>
         <a class="btn btn-row btn-primary" href="#telecharger-apk">Android (.apk)</a>
         <a class="btn btn-row btn-desktop" href="#telecharger-exe">Ordinateur (.exe)</a>
       </div>
@@ -388,28 +401,40 @@
       </div>
       <div class="grid-3">
         <div class="card">
-          <h3>Caisse rapide, vocale et code-barres</h3>
-          <p>Vendez au détail ou en gros, gérez plusieurs unités (carton, paquet, pièce, quantités décimales), dictez une commande à la voix ou scannez un code-barres sans perdre le panier en cours.</p>
+          <div>
+            <h3>Caisse rapide, vocale et code-barres</h3>
+            <p>Vendez au détail ou en gros, gérez plusieurs unités (carton, paquet, pièce, quantités décimales), dictez une commande à la voix ou scannez un code-barres sans perdre le panier en cours.</p>
+          </div>
         </div>
         <div class="card">
-          <h3>Guichet, lots et factures photo</h3>
-          <p>Utilisez la vente à appui unique pour les guichets, l'édition rapide de billets ou tickets en lot (y compris sur une date passée) et la validation de ventes à partir d'une facture photographiée.</p>
+          <div>
+            <h3>Guichet, lots et factures photo</h3>
+            <p>Utilisez la vente à appui unique pour les guichets, l'édition rapide de billets ou tickets en lot (y compris sur une date passée) et la validation de ventes à partir d'une facture photographiée.</p>
+          </div>
         </div>
         <div class="card">
-          <h3>Stocks, transferts et journal complet</h3>
-          <p>Suivez les quantités par magasin ou dépôt, enregistrez les achats, pertes, avaries ou retours, réalisez des inventaires et consultez l'historique chronologique avec restauration possible des mouvements annulés.</p>
+          <div>
+            <h3>Stocks, transferts et journal complet</h3>
+            <p>Suivez les quantités par magasin ou dépôt, enregistrez les achats, pertes, avaries ou retours, réalisez des inventaires et consultez l'historique chronologique avec restauration possible des mouvements annulés.</p>
+          </div>
         </div>
         <div class="card">
-          <h3>Clients et recouvrement des dettes</h3>
-          <p>Enregistrez les ventes à crédit, suivez le solde de chaque client, encaissez des paiements partiels ou totaux et gardez l'historique complet des règlements.</p>
+          <div>
+            <h3>Clients et recouvrement des dettes</h3>
+            <p>Enregistrez les ventes à crédit, suivez le solde de chaque client, encaissez des paiements partiels ou totaux et gardez l'historique complet des règlements.</p>
+          </div>
         </div>
         <div class="card">
-          <h3>Clôtures, versements et impression directe</h3>
-          <p>Ouvrez et fermez la session de caisse avec calcul de l'écart, suivez les versements de chaque caissier, notez les dépenses, exportez vos rapports en CSV ou PDF et imprimez directement sur votre matériel.</p>
+          <div>
+            <h3>Clôtures, versements et impression directe</h3>
+            <p>Ouvrez et fermez la session de caisse avec calcul de l'écart, suivez les versements de chaque caissier, notez les dépenses, exportez vos rapports en CSV ou PDF et imprimez directement sur votre matériel.</p>
+          </div>
         </div>
         <div class="card">
-          <h3>Équipe, rôles, marché public et hors ligne</h3>
-          <p>Attribuez des rôles (Gérant, Caissier, Magasinier, Menu) et des accès par magasin, communiquez par messagerie interne, publiez votre catalogue public et travaillez hors ligne avec synchronisation automatique.</p>
+          <div>
+            <h3>Équipe, rôles, marché public et hors ligne</h3>
+            <p>Attribuez des rôles (Gérant, Caissier, Magasinier, Menu) et des accès par magasin, communiquez par messagerie interne, publiez votre catalogue public et travaillez hors ligne avec synchronisation automatique.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -431,6 +456,42 @@
         <span class="sector-tag">Péage</span>
         <span class="sector-tag">Parking</span>
         <span class="sector-tag">Hygiène</span>
+      </div>
+    </section>
+
+    <section id="references">
+      <div class="section-header">
+        <h2>Références et retours du terrain</h2>
+        <p>Des déploiements concrets en boutique, en chambre froide et dans la collecte des recettes municipales.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <h3>ETS MAK SERVICES — Sibiti</h3>
+            <p>
+              « Pour notre boutique d'alimentation et notre chambre froide au Grand Marché de Sibiti, le suivi précis des stocks, des prix et des ventes évite les oublis et facilite le contrôle régulier des comptes. »
+            </p>
+          </div>
+          <div class="card-badge">Boutique alimentation et chambre froide — Sibiti</div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Mairie de Madingou — Recettes municipales</h3>
+            <p>
+              CPRO SERVICES CONGO intervient comme prestataire technique et opérateur délégué à la digitalisation et à la collecte des recettes municipales de Madingou : marchés domaniaux et forains, boutiques, chambre froide, état civil et pompes funèbres, avec une nette hausse des encaissements constatée grâce aux terminaux et à l'application.
+            </p>
+          </div>
+          <div class="card-badge">Partenaire officiel de digitalisation — Madingou</div>
+        </div>
+        <div class="card">
+          <div>
+            <h3>Continuité des clients existants</h3>
+            <p>
+              Les commerçants et structures déjà accompagnés sur nos précédents outils poursuivent leur gestion sur CPRO CONGO avec un suivi unifié sur smartphone Android, terminal POS et ordinateur Windows.
+            </p>
+          </div>
+          <div class="card-badge">Accompagnement CPRO SERVICES CONGO</div>
+        </div>
       </div>
     </section>
 
