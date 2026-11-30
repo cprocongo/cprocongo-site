@@ -18,7 +18,7 @@
       --muted: #475569;
       --border: #e2e8f0;
     }
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -180,6 +180,23 @@
       font-size: 0.82rem;
       font-weight: 500;
       opacity: 0.9;
+    }
+    .windows-notice {
+      margin-top: 18px;
+      padding: 12px 16px;
+      background-color: var(--green-soft);
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid var(--green-dark);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--text);
+      text-align: left;
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .windows-notice strong {
+      color: var(--green-dark);
     }
     .meta-note {
       margin-top: 14px;
@@ -353,6 +370,11 @@
             <span class="btn-sub">PC Windows avec impression directe</span>
           </a>
         </div>
+
+        <div class="windows-notice">
+          <strong>Note d'installation sur Windows :</strong> Lors du premier lancement de l'installateur officiel <strong>CPRO CONGO</strong>, Windows peut afficher l'écran <em>« Windows a protégé votre ordinateur »</em>. Il s'agit d'un contrôle standard pour une nouvelle application métier. Cliquez simplement sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong> pour poursuivre l'installation.
+        </div>
+
         <div class="meta-note">
           Compatible Android et PC Windows — Devise FCFA par défaut — Mode invité disponible
         </div>
