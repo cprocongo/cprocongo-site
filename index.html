@@ -3,864 +3,272 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CPRO CONGO — Solution de Gestion Commerciale et de Caisse</title>
-  <meta name="description" content="Application CPRO CONGO par CPRO SERVICES CONGO : caisse, stocks, dettes clients, rapports, impression thermique et directe sur ordinateur, et mode hors ligne." />
+  <title>CPRO CONGO — CPRO SERVICES CONGO</title>
   <style>
     :root {
-      --green-deep: #0f3d22;
-      --green-dark: #14532d;
-      --green-main: #15803d;
-      --green-accent: #16a34a;
-      --green-soft: #f0fdf4;
-      --green-border: #bbf7d0;
-      --slate-dark: #0f172a;
-      --slate-mid: #1e293b;
-      --bg: #f8fafc;
+      --bg: #f6f7f9;
       --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 20px 35px -10px rgba(20, 83, 45, 0.12);
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --primary: #14532d;
+      --primary-hover: #166534;
+      --dark: #111827;
+      --dark-hover: #1f2937;
+      --secondary-bg: #f3f4f6;
+      --secondary-hover: #e5e7eb;
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
     }
 
     body {
+      margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 740px;
       margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    header {
-      background-color: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 0;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-decoration: none;
-    }
-
-    .logo-frame {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 5px 9px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .logo-frame img {
-      height: 44px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-    }
-
-    .brand-titles .name {
-      font-weight: 800;
-      font-size: 1.2rem;
-      letter-spacing: -0.02em;
-      color: var(--green-dark);
-      line-height: 1.15;
-    }
-
-    .brand-titles .sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .nav-link {
-      text-decoration: none;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.92rem;
-      padding: 8px 12px;
-      border-radius: 8px;
-      transition: color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .nav-link:hover {
-      color: var(--green-dark);
-      background-color: var(--green-soft);
-    }
-
-    .btn {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      font-weight: 700;
-      border-radius: 12px;
-      padding: 11px 18px;
-      font-size: 0.95rem;
-      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-      cursor: pointer;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-row {
-      flex-direction: row;
-      gap: 8px;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--green-main), var(--green-dark));
-      color: #ffffff;
-      border: 1px solid var(--green-dark);
-      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.22);
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, var(--green-dark), var(--green-deep));
-      box-shadow: 0 6px 16px rgba(20, 83, 45, 0.28);
-    }
-
-    .btn-desktop {
-      background: linear-gradient(135deg, var(--slate-mid), var(--slate-dark));
-      color: #ffffff;
-      border: 1px solid var(--slate-dark);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
-    }
-
-    .btn-desktop:hover {
-      background: var(--slate-dark);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
-    }
-
-    .btn-outline {
-      background-color: var(--surface);
-      color: var(--green-dark);
-      border: 1.5px solid var(--green-main);
-    }
-
-    .btn-outline:hover {
-      background-color: var(--green-soft);
-    }
-
-    .hero {
-      padding: 52px 0 36px;
-      background: radial-gradient(circle at top right, #dcfce7 0%, rgba(248, 250, 252, 0) 48%);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 36px;
-      align-items: center;
-    }
-
-    .pill {
-      display: inline-block;
-      background-color: var(--green-soft);
-      color: var(--green-dark);
-      border: 1px solid var(--green-border);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 18px;
-      letter-spacing: 0.01em;
-    }
-
-    h1 {
-      font-size: 2.55rem;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      margin-bottom: 18px;
-      color: var(--text);
-    }
-
-    .hero-lead {
-      color: var(--muted);
-      font-size: 1.08rem;
-      margin-bottom: 28px;
-      max-width: 580px;
-    }
-
-    .hero-cta {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn-download {
-      min-width: 245px;
-      padding: 15px 22px;
-      gap: 3px;
-    }
-
-    .btn-sub {
-      font-size: 0.8rem;
-      font-weight: 500;
-      opacity: 0.9;
-    }
-
-    .windows-notice {
-      margin-top: 20px;
-      padding: 13px 16px;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--green-main);
-      border-radius: 10px;
-      font-size: 0.88rem;
-      color: var(--muted);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .windows-notice strong {
-      color: var(--text);
-    }
-
-    .meta-note {
-      margin-top: 14px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .app-preview {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .preview-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-
-    .preview-title {
-      font-weight: 800;
-      font-size: 0.98rem;
-      color: var(--green-dark);
-    }
-
-    .preview-status {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--green-dark);
-      background: var(--green-soft);
-      border: 1px solid var(--green-border);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .preview-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      background: var(--bg);
-      border-radius: 10px;
-      margin-bottom: 10px;
-      font-size: 0.9rem;
-    }
-
-    .preview-row .item-name {
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .preview-row .item-meta {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .preview-row .item-price {
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .preview-total {
-      margin-top: 14px;
-      padding: 14px 16px;
-      background: var(--slate-dark);
-      color: #ffffff;
-      border-radius: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .preview-total span {
-      font-size: 0.85rem;
-      opacity: 0.85;
-    }
-
-    .preview-total strong {
-      font-size: 1.25rem;
-      letter-spacing: -0.01em;
-    }
-
-    .preview-footer {
-      margin-top: 12px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    section {
-      padding: 44px 0;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 30px;
-    }
-
-    .section-header h2 {
-      font-size: 1.75rem;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .section-header p {
-      color: var(--muted);
-      font-size: 1rem;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
+      padding: 28px 18px 48px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .header {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: #cbd5e1;
+    .logo {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 4px;
+      flex-shrink: 0;
     }
 
-    .card h3 {
-      font-size: 1.12rem;
-      color: var(--text);
-      margin-bottom: 8px;
-      letter-spacing: -0.01em;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .card-badge {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 0.84rem;
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      line-height: 1.25;
       font-weight: 700;
-      color: var(--green-dark);
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-apk {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-apk:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-exe {
+      background-color: var(--dark);
+      color: #ffffff;
+    }
+
+    .btn-exe:hover {
+      background-color: var(--dark-hover);
+    }
+
+    .btn-guide {
+      background-color: var(--secondary-bg);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-guide:hover {
+      background-color: var(--secondary-hover);
+    }
+
+    .meta {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--primary);
+      min-height: 1.2em;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
     }
 
     .sector-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    .sector-tag {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .sector-tag:hover {
-      background: var(--green-soft);
-      border-color: var(--green-main);
-      color: var(--green-dark);
-    }
-
-    .pricing-box {
-      background: linear-gradient(135deg, var(--slate-dark) 0%, var(--green-deep) 100%);
-      color: #ffffff;
-      border-radius: 20px;
-      padding: 36px 32px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 28px;
-      align-items: center;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .pricing-box .pill {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.24);
-    }
-
-    .pricing-box h2 {
-      font-size: 1.7rem;
-      margin-bottom: 10px;
-      color: #ffffff;
-    }
-
-    .pricing-box p {
-      color: rgba(255, 255, 255, 0.85);
-      font-size: 0.96rem;
-    }
-
-    .price-highlight {
-      font-size: 1.85rem;
-      font-weight: 800;
-      color: #86efac;
-      margin-bottom: 8px;
-      letter-spacing: -0.02em;
-    }
-
-    .install-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-    }
-
-    .install-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .install-card h3 {
-      font-size: 1.12rem;
-      color: var(--green-dark);
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .install-card ol {
-      padding-left: 20px;
-    }
-
-    .install-card li {
-      margin-bottom: 10px;
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-
-    .support-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--green-main);
-      border-radius: 20px;
-      padding: 36px 24px;
-      text-align: center;
-      box-shadow: var(--shadow-md);
-    }
-
-    .support-box h2 {
-      font-size: 1.6rem;
-      color: var(--text);
-      margin-bottom: 10px;
-    }
-
-    .phone-row {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-top: 22px;
-    }
-
-    .btn-lg {
-      padding: 15px 26px;
-      font-size: 1.02rem;
-    }
-
-    footer {
-      margin-top: 48px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
-      text-align: center;
+      margin: 0;
+      padding-left: 18px;
       color: var(--muted);
+    }
+
+    .sector-list li {
+      margin-bottom: 10px;
+    }
+
+    .sector-title {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .list li {
+      margin-bottom: 6px;
+    }
+
+    .contact {
       font-size: 0.9rem;
-    }
-
-    @media (max-width: 860px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      h1 {
-        font-size: 2rem;
-      }
-    }
-
-    @media (max-width: 600px) {
-      h1 {
-        font-size: 1.7rem;
-      }
-      .btn-download {
-        width: 100%;
-      }
-      .pricing-box {
-        padding: 26px 20px;
-      }
+      color: var(--muted);
+      margin: 0;
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <div class="container header-inner">
-      <a class="brand-box" href="#">
-        <div class="logo-frame">
-          <img src="./logo.jpg" alt="Logo CPRO SERVICES CONGO" />
-        </div>
-        <div class="brand-titles">
-          <div class="name">CPRO CONGO</div>
-          <div class="sub">Édité par CPRO SERVICES CONGO</div>
-        </div>
-      </a>
-      <div class="nav-actions">
-        <a class="nav-link" href="#fonctionnalites">Fonctionnalités</a>
-        <a class="nav-link" href="#references">Références</a>
-        <a class="btn btn-row btn-primary" href="#telecharger-apk">Android (.apk)</a>
-        <a class="btn btn-row btn-desktop" href="#telecharger-exe">Ordinateur (.exe)</a>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
+  <main class="container">
+    <section class="card">
+      <div class="header">
+        <img src="cpro_logo.jpg" alt="Logo CPRO CONGO" class="logo" />
         <div>
-          <div class="pill">14 jours d'essai gratuit — Fonctionne hors ligne</div>
-          <h1>La solution de gestion commerciale et de caisse conçue pour votre terrain</h1>
-          <p class="hero-lead">
-            Pilotez vos ventes, vos stocks, vos dettes clients, vos clôtures de caisse et votre équipe sur Android et sur ordinateur. CPRO CONGO s'adapte à votre métier, imprime directement sur votre matériel et continue de fonctionner même sans connexion Internet.
-          </p>
-          <div class="hero-cta">
-            <a id="telecharger-apk" class="btn btn-primary btn-download" href="https://github.com/cprocongo/cprocongo-site/releases/latest/download/cpro-congo.apk" download>
-              <span>Télécharger pour Android (.apk)</span>
-              <span class="btn-sub">Smartphones, tablettes et terminaux POS</span>
-            </a>
-
-            <a id="telecharger-exe" class="btn btn-desktop btn-download" href="https://github.com/cprocongo/cprocongo-site/releases/latest/download/cpro-congo-setup.exe" download>
-              <span>Télécharger pour Ordinateur (.exe)</span>
-              <span class="btn-sub">PC Windows avec impression directe</span>
-            </a>
-          </div>
-
-          <div class="windows-notice">
-            <strong>Note d'installation sur Windows :</strong> Lors du premier lancement de l'installateur officiel <strong>CPRO CONGO</strong>, Windows peut afficher l'écran <em>« Windows a protégé votre ordinateur »</em>. Cliquez sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong> pour poursuivre l'installation.
-          </div>
-
-          <div class="meta-note">
-            Compatible Android et PC Windows — Devise FCFA par défaut — Mode invité disponible
-          </div>
-        </div>
-
-        <div class="app-preview">
-          <div class="preview-top">
-            <div class="preview-title">Caisse CPRO CONGO</div>
-            <div class="preview-status">Prêt hors ligne</div>
-          </div>
-          <div class="preview-row">
-            <div>
-              <div class="item-name">Article de caisse</div>
-              <div class="item-meta">Quantité et unité au choix</div>
-            </div>
-            <div class="item-price">FCFA</div>
-          </div>
-          <div class="preview-row">
-            <div>
-              <div class="item-name">Stock et mouvement</div>
-              <div class="item-meta">Suivi par dépôt / magasin</div>
-            </div>
-            <div class="item-price">Actif</div>
-          </div>
-          <div class="preview-total">
-            <span>Total encaissé</span>
-            <strong>FCFA</strong>
-          </div>
-          <div class="preview-footer">
-            <span>Ticket / Reçu prêt</span>
-            <span>Synchronisation auto</span>
-          </div>
+          <h1>CPRO CONGO</h1>
+          <p class="subtitle">Édité par CPRO SERVICES CONGO</p>
         </div>
       </div>
+
+      <div class="actions">
+        <a id="download-apk" href="./downloads/cpro-congo.apk" download class="btn btn-apk">
+          Android (.apk)
+        </a>
+        <a id="download-exe" href="./downloads/cpro-congo-setup.exe" download class="btn btn-exe">
+          Ordinateur (.exe)
+        </a>
+        <a id="download-guide" href="./downloads/guide-utilisation-cpro-congo.txt" download class="btn btn-guide">
+          Guide d'utilisation
+        </a>
+      </div>
+
+      <p class="meta">
+        Compatible Android et PC Windows — Devise FCFA par défaut — Mode invité disponible
+      </p>
+      <p id="download-status" class="status" aria-live="polite"></p>
     </section>
 
-    <section id="fonctionnalites">
-      <div class="container">
-        <div class="section-header">
-          <h2>Tout ce dont votre activité a besoin au quotidien</h2>
-          <p>Des outils pensés pour aller vite au comptoir, éviter les erreurs et garder le contrôle sur l'argent et les stocks.</p>
-        </div>
-        <div class="grid-3">
-          <div class="card">
-            <div>
-              <h3>Caisse rapide, vocale et code-barres</h3>
-              <p>Vendez au détail ou en gros, gérez plusieurs unités (carton, paquet, pièce, quantités décimales), dictez une commande à la voix ou scannez un code-barres sans perdre le panier en cours.</p>
-            </div>
-          </div>
-          <div class="card">
-            <div>
-              <h3>Guichet, lots et factures photo</h3>
-              <p>Utilisez la vente à appui unique pour les guichets, l'édition rapide de billets ou tickets en lot (y compris sur une date passée) et la validation de ventes à partir d'une facture photographiée.</p>
-            </div>
-          </div>
-          <div class="card">
-            <div>
-              <h3>Stocks, transferts et journal complet</h3>
-              <p>Suivez les quantités par magasin ou dépôt, enregistrez les achats, pertes, avaries ou retours, réalisez des inventaires et consultez l'historique chronologique avec restauration possible des mouvements annulés.</p>
-            </div>
-          </div>
-          <div class="card">
-            <div>
-              <h3>Clients et recouvrement des dettes</h3>
-              <p>Enregistrez les ventes à crédit, suivez le solde de chaque client, encaissez des paiements partiels ou totaux et gardez l'historique complet des règlements.</p>
-            </div>
-          </div>
-          <div class="card">
-            <div>
-              <h3>Clôtures, versements et impression directe</h3>
-              <p>Ouvrez et fermez la session de caisse avec calcul de l'écart, suivez les versements de chaque caissier, notez les dépenses, exportez vos rapports en CSV ou PDF et imprimez directement sur votre matériel.</p>
-            </div>
-          </div>
-          <div class="card">
-            <div>
-              <h3>Équipe, rôles, marché public et hors ligne</h3>
-              <p>Attribuez des rôles et des accès par magasin, communiquez par messagerie interne, publiez votre catalogue public et travaillez hors ligne avec synchronisation automatique.</p>
-            </div>
-          </div>
-        </div>
-      </div>
+    <section class="card">
+      <h2>Secteurs couverts</h2>
+      <ul class="sector-list">
+        <li>
+          <span class="sector-title">Commerces, boutiques et alimentations :</span>
+          encaissement au point de vente en FCFA, gestion des articles, suivis des stocks, achats, dépenses, clients et dettes.
+        </li>
+        <li>
+          <span class="sector-title">Chambres froides, boucheries et boulangeries :</span>
+          suivi des stocks par dépôt ou magasin, mouvements d'entrées et sorties, contrôle des ventes et rapprochements de caisse.
+        </li>
+        <li>
+          <span class="sector-title">Pharmacies, hôtels et restaurants :</span>
+          organisation du catalogue, gestion des opérations quotidiennes, suivi des encaissements et consultation des rapports.
+        </li>
+        <li>
+          <span class="sector-title">Établissements scolaires :</span>
+          gestion des informations des élèves, enseignants, notes, opérations scolaires et consultation publique adaptée.
+        </li>
+        <li>
+          <span class="sector-title">Services municipaux et marchés :</span>
+          suivi des collectes, marchés domaniaux et forains, contrôles et tableaux de bord dédiés.
+        </li>
+      </ul>
     </section>
 
-    <section>
-      <div class="container">
-        <div class="section-header">
-          <h2>S'adapte à votre secteur d'activité</h2>
-          <p>Les menus, les libellés et les modules s'ajustent automatiquement à votre métier, modifiable à tout moment dans les paramètres.</p>
-        </div>
-        <div class="sector-list">
-          <span class="sector-tag">Commerce</span>
-          <span class="sector-tag">Chambre froide</span>
-          <span class="sector-tag">Bar / Restaurant</span>
-          <span class="sector-tag">Pharmacie</span>
-          <span class="sector-tag">Hôpital</span>
-          <span class="sector-tag">Hôtel</span>
-          <span class="sector-tag">Mairie</span>
-          <span class="sector-tag">Station-service</span>
-          <span class="sector-tag">Péage</span>
-          <span class="sector-tag">Parking</span>
-          <span class="sector-tag">Hygiène</span>
-        </div>
-      </div>
+    <section class="card">
+      <h2>Prise en main rapide</h2>
+      <ul class="list">
+        <li>Installez l'application sur Android (.apk) ou sur ordinateur Windows (.exe), ou testez d'abord en mode invité.</li>
+        <li>Configurez votre espace, vos articles ou vos modules selon votre secteur d'activité.</li>
+        <li>Enregistrez vos opérations même hors ligne, puis synchronisez dès que la connexion est disponible.</li>
+        <li>Téléchargez le guide d'utilisation ci-dessus pour consulter les étapes détaillées.</li>
+      </ul>
     </section>
 
-    <section id="references">
-      <div class="container">
-        <div class="section-header">
-          <h2>Références et retours du terrain</h2>
-          <p>Des déploiements concrets en boutique, en chambre froide et dans la collecte des recettes municipales.</p>
-        </div>
-        <div class="grid-3">
-          <div class="card">
-            <div>
-              <h3>ETS MAK SERVICES — Sibiti</h3>
-              <p>
-                « Pour notre boutique d'alimentation et notre chambre froide au Grand Marché de Sibiti, le suivi précis des stocks, des prix et des ventes évite les oublis et facilite le contrôle régulier des comptes. »
-              </p>
-            </div>
-            <div class="card-badge">Boutique alimentation et chambre froide — Sibiti</div>
-          </div>
-          <div class="card">
-            <div>
-              <h3>Mairie de Madingou — Recettes municipales</h3>
-              <p>
-                CPRO SERVICES CONGO intervient comme prestataire technique et opérateur délégué à la digitalisation et à la collecte des recettes municipales de Madingou : marchés domaniaux et forains, boutiques, chambre froide, état civil et pompes funèbres.
-              </p>
-            </div>
-            <div class="card-badge">Partenaire technique — Madingou</div>
-          </div>
-          <div class="card">
-            <div>
-              <h3>Continuité des clients existants</h3>
-              <p>
-                Les commerçants et structures déjà accompagnés poursuivent leur gestion sur CPRO CONGO avec un suivi unifié sur smartphone Android, terminal POS et ordinateur Windows.
-              </p>
-            </div>
-            <div class="card-badge">Accompagnement CPRO SERVICES CONGO</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container">
-        <div class="pricing-box">
-          <div>
-            <div class="pill">Offre claire et sans prélèvement automatique</div>
-            <h2>Essai gratuit de 14 jours</h2>
-            <p>
-              Testez toutes les fonctionnalités gratuitement pendant 14 jours dès la création de votre espace. À l'issue de l'essai, une période de grâce de 7 jours accompagne le renouvellement.
-            </p>
-          </div>
-          <div>
-            <div class="price-highlight">5 000 FCFA / mois / magasin</div>
-            <p>
-              Gestion multi-magasins et dépôts dans votre espace. L'abonnement est activé après confirmation de votre paiement auprès de CPRO SERVICES CONGO.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container">
-        <div class="section-header">
-          <h2>Installation simple sur Android et sur Ordinateur</h2>
-          <p>Choisissez le fichier correspondant à votre appareil et démarrez en quelques minutes.</p>
-        </div>
-        <div class="install-grid">
-          <div class="install-card">
-            <h3>Installation sur Android (.apk)</h3>
-            <ol>
-              <li>Cliquez sur <strong>Télécharger pour Android (.apk)</strong> pour récupérer le fichier d'installation.</li>
-              <li>Ouvrez le fichier téléchargé depuis votre notification ou votre dossier <strong>Téléchargements</strong>.</li>
-              <li>Autorisez l'installation depuis cette source si votre appareil le demande, puis validez l'installation.</li>
-              <li>Lancez <strong>CPRO CONGO</strong>, choisissez votre secteur ou essayez en <strong>mode invité</strong>.</li>
-            </ol>
-          </div>
-          <div class="install-card">
-            <h3>Installation sur Ordinateur (.exe)</h3>
-            <ol>
-              <li>Cliquez sur <strong>Télécharger pour Ordinateur (.exe)</strong> pour récupérer l'installateur Windows.</li>
-              <li>Lancez le fichier <strong>.exe</strong> téléchargé sur votre ordinateur et suivez l'installation.</li>
-              <li>Ouvrez <strong>CPRO CONGO</strong> et sélectionnez votre imprimante installée pour l'impression directe.</li>
-              <li>Connectez-vous à votre espace ou démarrez l'essai gratuit de 14 jours.</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container">
-        <div class="support-box">
-          <h2>Besoin d'aide, d'une démo ou de l'activation de votre compte ?</h2>
-          <p style="color: var(--muted); max-width: 640px; margin: 0 auto;">
-            Équipe CPRO SERVICES CONGO — accompagnement, formation, installation et gestion d'abonnement.
-          </p>
-          <div class="phone-row">
-            <a class="btn btn-row btn-primary btn-lg" href="tel:+242064211512">Appeler le 06 421 15 12</a>
-            <a class="btn btn-row btn-outline btn-lg" href="tel:+242050754868">Appeler le 05 075 48 68</a>
-          </div>
-          <div class="meta-note">
-            E-mail : cproservices7@gmail.com / manangacris@gmail.com
-          </div>
-        </div>
-      </div>
+    <section class="card">
+      <h2>Contact et support</h2>
+      <p class="contact">
+        CPRO SERVICES CONGO — Téléphone : +242 06 421 15 12 — Courriel : cproservices7@gmail.com
+      </p>
     </section>
   </main>
-
-  <footer>
-    <div class="container">
-      <strong>CPRO SERVICES CONGO</strong> — Solution CPRO CONGO — République du Congo<br />
-      Téléphones : 06 421 15 12 / 05 075 48 68
-    </div>
-  </footer>
 
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
       const target = params.get("download");
-      let link = null;
+      const apkLink = document.getElementById("download-apk");
+      const exeLink = document.getElementById("download-exe");
+      const statusEl = document.getElementById("download-status");
 
-      if (target === "apk") {
-        link = document.getElementById("telecharger-apk");
-      } else if (target === "exe") {
-        link = document.getElementById("telecharger-exe");
-      }
-
-      if (link && link.href) {
-        window.addEventListener("DOMContentLoaded", function () {
-          setTimeout(function () {
-            link.click();
-          }, 400);
-        });
+      if (target === "apk" && apkLink) {
+        statusEl.textContent = "Téléchargement de la version Android (.apk) en cours...";
+        setTimeout(() => {
+          apkLink.click();
+        }, 250);
+      } else if (target === "exe" && exeLink) {
+        statusEl.textContent = "Téléchargement de la version Ordinateur (.exe) en cours...";
+        setTimeout(() => {
+          exeLink.click();
+        }, 250);
       }
     })();
   </script>
-
 </body>
 </html>
