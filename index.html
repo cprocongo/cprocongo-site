@@ -180,7 +180,12 @@
   <main class="container">
     <section class="card">
       <div class="header">
-        <img src="cpro_logo.jpg" alt="Logo CPRO CONGO" class="logo" />
+        <img
+          src="cpro_logo.jpg"
+          onerror="if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = 'logo.jpg'; }"
+          alt="Logo CPRO CONGO"
+          class="logo"
+        />
         <div>
           <h1>CPRO CONGO</h1>
           <p class="subtitle">Édité par CPRO SERVICES CONGO</p>
@@ -188,19 +193,32 @@
       </div>
 
       <div class="actions">
-        <a id="download-apk" href="https://github.com/cprocongo/cprocongo-site/releases/download/v1.0.6/cpro-congo-v1.0.6.apk">
+        <a
+          id="download-apk"
+          href="https://github.com/cprocongo/cprocongo-site/releases/download/v1.0.6/cpro-congo-v1.0.6.apk"
+          class="btn btn-apk"
+        >
           Android (.apk)
         </a>
-        <a id="download-exe" href="./downloadss/cpro-congo-setup.exe" download class="btn btn-exe">
+        <a
+          id="download-exe"
+          href="https://github.com/cprocongo/cprocongo-site/releases/download/latest-exe/CPRO-CONGO-Setup.exe"
+          class="btn btn-exe"
+        >
           Ordinateur (.exe)
         </a>
-        <a id="download-guide" href="./downloadss/guide-utilisation-cpro-congo.txt" download class="btn btn-guide">
+        <a
+          id="download-guide"
+          href="./downloadss/guide-utilisation-cpro-congo.txt"
+          download
+          class="btn btn-guide"
+        >
           Guide d'utilisation
         </a>
       </div>
 
       <p class="meta">
-        Compatible Android et PC Windows — Devise FCFA par défaut — Mode invité disponible
+        Compatible Android, PWA et PC Windows — Devise FCFA par défaut — Mode invité disponible
       </p>
       <p id="download-status" class="status" aria-live="polite"></p>
     </section>
@@ -210,15 +228,15 @@
       <ul class="sector-list">
         <li>
           <span class="sector-title">Commerces, boutiques et alimentations :</span>
-          encaissement au point de vente en FCFA, gestion des articles, suivis des stocks, achats, dépenses, clients et dettes.
+          encaissement au point de vente en FCFA, scan caméra et pistolet HID, gestion des articles, stocks, achats, dépenses, clients et dettes.
         </li>
         <li>
           <span class="sector-title">Chambres froides, boucheries et boulangeries :</span>
-          suivi des stocks par dépôt ou magasin, mouvements d'entrées et sorties, contrôle des ventes et rapprochements de caisse.
+          suivi des stocks par dépôt ou magasin, entrées/sorties, contrôle des ventes, clôtures et rapprochements de caisse.
         </li>
         <li>
           <span class="sector-title">Pharmacies, hôtels et restaurants :</span>
-          organisation du catalogue, gestion des opérations quotidiennes, suivi des encaissements et consultation des rapports.
+          organisation du catalogue, opérations quotidiennes, suivi des encaissements et consultation des rapports.
         </li>
         <li>
           <span class="sector-title">Établissements scolaires :</span>
@@ -226,7 +244,7 @@
         </li>
         <li>
           <span class="sector-title">Services municipaux et marchés :</span>
-          suivi des collectes, marchés domaniaux et forains, contrôles et tableaux de bord dédiés.
+          collectes QR, marchés domaniaux et forains, contrôles, tickets thermiques 58 mm / 80 mm (3 colonnes : Qté | Désignation | Total) et factures A4 détaillées.
         </li>
       </ul>
     </section>
@@ -244,7 +262,7 @@
     <section class="card">
       <h2>Contact et support</h2>
       <p class="contact">
-        CPRO SERVICES CONGO — Téléphone : +242 06 421 15 12 — Courriel : cproservices7@gmail.com
+        CPRO SERVICES CONGO — Téléphone : +242 06 421 15 12 — Courriel : cproservices7@gmail.com — Site : cprocongo.com
       </p>
     </section>
   </main>
